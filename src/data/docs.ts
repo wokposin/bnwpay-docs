@@ -5,6 +5,7 @@ import { AuthPages } from "./auth/login";
 import { ResetPassword } from "./auth/reset-password";
 import { SendToken } from "./auth/send-token";
 import { VerifyToken } from "./auth/verify-token";
+import { VerifyPin } from "./transaction-pin/verify-pin";
 import { CreateWallet } from "./wallet/create-wallet";
 
 export const pages: DocPage[] = [
@@ -28,6 +29,8 @@ export const pages: DocPage[] = [
   VerifyIdentity,
 
   CreateWallet,
+
+  VerifyPin,
 
   {
     slug: "banks",
@@ -105,7 +108,12 @@ export const navigation = [
     ]
   },
   {label: "KYC", items: ["verify-identity"]},
-    {label: "WALLET", items: ["create-wallet"]},
+    {
+      label: "WALLET", 
+      items: [
+        "create-wallet", "verify-pin"
+      ]
+    },
   // { 
   //   label: "API REFERENCE", 
   //   items: [
