@@ -20,7 +20,7 @@ export const VerifyPin: DocPage = {
     id: "verify-pin",
     title: "Verify Transaction PIN",
     method: "POST",
-    path: "/wallets/verify-pin",
+    path: "/transaction-pin/verify",
     summary: "Verify a customer's transaction PIN.",
     description:
       "Verifies the authenticated customer's transaction PIN and enforces temporary protection after repeated failed attempts.",

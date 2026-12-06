@@ -64,7 +64,7 @@ export const CreateWallet: DocPage = {
     errors: [
       {
         code: 400,
-        description: "Customer phone number is missing, the verified identity number is invalid, or the BVN and NIN registered names or dates of birth do not match."
+        description: "Customer phone email is missing, the verified identity number is invalid, or the BVN and NIN registered names or dates of birth do not match."
       },
       {
         code: 403,
@@ -76,7 +76,8 @@ export const CreateWallet: DocPage = {
       },
       {
         code: 409,
-        description: "The customer has reached the maximum limit of three wallets."
+        // description: "The customer has reached the maximum limit of three wallets."
+        description: "The customer has existing wallet."
       },
       {
         code: 500,

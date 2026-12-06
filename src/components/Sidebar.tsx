@@ -3,6 +3,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   BookOpen,
+  ChevronDown,
   ChevronRight,
   X,
   PanelLeftClose,
@@ -19,15 +20,27 @@ interface Props {
 }
 
 export default function Sidebar({ open, onClose }: Props) {
-
   const navigate = useNavigate();
 
   const [collapsed, setCollapsed] = useState(false);
 
-const handleSignOut = () => {
-  navigate("/");
-  onClose();
-};  
+  // Keep track of expanded navigation groups
+  const [expandedGroups, setExpandedGroups] = useState<string[]>([
+    "GETTING STARTED",
+  ]);
+
+  const toggleGroup = (label: string) => {
+    setExpandedGroups((previous) =>
+      previous.includes(label)
+        ? previous.filter((item) => item !== label)
+        : [...previous, label]
+    );
+  };
+
+  const handleSignOut = () => {
+    navigate("/");
+    onClose();
+  };
 
   return (
     <>
@@ -53,10 +66,8 @@ const handleSignOut = () => {
       >
         {/* Header */}
         <div
-          className={`flex h-[72px] shrink-0 items-center border-b border-line ${
-            collapsed
-              ? "justify-center px-3"
-              : "justify-between px-6"
+          className={`relative flex h-[72px] shrink-0 items-center border-b border-line ${
+            collapsed ? "justify-center px-3" : "justify-between px-6"
           }`}
         >
           <NavLink
@@ -88,7 +99,9 @@ const handleSignOut = () => {
           <button
             onClick={() => setCollapsed(!collapsed)}
             className={`hidden rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-brand lg:block ${
-              collapsed ? "absolute -right-3 top-6 z-50 bg-white shadow-md" : ""
+              collapsed
+                ? "absolute -right-3 top-6 z-50 bg-white shadow-md"
+                : ""
             }`}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -116,89 +129,94 @@ const handleSignOut = () => {
             collapsed ? "px-3" : "px-4"
           }`}
         >
-          {navigation.map((group) => (
-            <div key={group.label} className="mb-7">
-              {!collapsed && (
-                <p className="mb-3 px-3 text-[10px] font-bold tracking-[.16em] text-slate-400">
-                  {group.label}
-                </p>
-              )}
+          {navigation.map((group) => {
+            const isExpanded = expandedGroups.includes(group.label);
 
-              {collapsed && (
-                <div className="mx-auto mb-4 h-px w-8 bg-slate-200" />
-              )}
+            return (
+              <div key={group.label} className="mb-5">
+                {/* Group heading */}
+                {!collapsed ? (
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.label)}
+                    className="mb-2 flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[10px] font-bold tracking-[.16em] text-slate-400 transition hover:bg-slate-50 hover:text-navy"
+                  >
+                    <span>{group.label}</span>
 
-              <div className="space-y-1">
-                {group.items.map((slug) => {
-                  const page = pages.find((item) => item.slug === slug);
+                    {isExpanded ? (
+                      <ChevronDown size={14} />
+                    ) : (
+                      <ChevronRight size={14} />
+                    )}
+                  </button>
+                ) : (
+                  <div className="mx-auto mb-4 h-px w-8 bg-slate-200" />
+                )}
 
-                  if (!page) return null;
+                {/* Group links */}
+                {(!collapsed && isExpanded) || collapsed ? (
+                  <div className="space-y-1">
+                    {group.items.map((slug) => {
+                      const page = pages.find(
+                        (item) => item.slug === slug
+                      );
 
-                  return (
-                    <NavLink
-                      key={slug}
-                      to={`/docs/${slug}`}
-                      onClick={onClose}
-                      title={collapsed ? page.title : undefined}
-                      className={({ isActive }) =>
-                        `group flex items-center rounded-lg py-2.5 text-[13px] font-medium transition ${
-                          collapsed
-                            ? "justify-center px-2"
-                            : "justify-between px-3"
-                        } ${
-                          isActive
-                            ? "bg-blue-50 text-brand"
-                            : "text-slate-600 hover:bg-slate-50 hover:text-navy"
-                        }`
-                      }
-                    >
-                      <span
-                        className={`flex items-center ${
-                          collapsed ? "justify-center" : "gap-2.5"
-                        }`}
-                      >
-                        {slug === "overview" ? (
-                          <BookOpen size={17} />
-                        ) : (
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 group-hover:bg-brand" />
-                        )}
+                      if (!page) return null;
 
-                        {!collapsed && page.title}
-                      </span>
+                      return (
+                        <NavLink
+                          key={slug}
+                          to={`/docs/${slug}`}
+                          onClick={onClose}
+                          title={collapsed ? page.title : undefined}
+                          className={({ isActive }) =>
+                            `group flex items-center rounded-lg py-2.5 text-[13px] font-medium transition ${
+                              collapsed
+                                ? "justify-center px-2"
+                                : "px-3"
+                            } ${
+                              isActive
+                                ? "bg-blue-50 text-brand"
+                                : "text-slate-600 hover:bg-slate-50 hover:text-navy"
+                            }`
+                          }
+                        >
+                          <span
+                            className={`flex items-center ${
+                              collapsed ? "justify-center" : "gap-2.5"
+                            }`}
+                          >
+                            {slug === "overview" ? (
+                              <BookOpen size={17} />
+                            ) : (
+                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 group-hover:bg-brand" />
+                            )}
 
-                      {!collapsed && (
-                        <ChevronRight
-                          size={14}
-                          className="opacity-0 transition group-[.active]:opacity-100"
-                        />
-                      )}
-                    </NavLink>
-                  );
-                })}
+                            {!collapsed && page.title}
+                          </span>
+                        </NavLink>
+                      );
+                    })}
+                  </div>
+                ) : null}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </nav>
 
         {/* Sign Out */}
-<div className="shrink-0 border-t border-line p-4">
-  <button
-    onClick={handleSignOut}
-    title={collapsed ? "Sign Out" : undefined}
-    className={`flex w-full items-center rounded-lg py-3 text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600 ${
-      collapsed ? "justify-center px-2" : "gap-3 px-3"
-    }`}
-  >
-    <LogOut size={18} />
-    {!collapsed && "Sign Out"}
-  </button>
-
-  {/* {!collapsed && (
-    <p className="mt-3 px-3 text-[10px] text-slate-400">
-      BNWPay Developer Portal
-    </p>
-  )} */}
-</div>
+        <div className="shrink-0 border-t border-line p-4">
+          <button
+            onClick={handleSignOut}
+            title={collapsed ? "Sign Out" : undefined}
+            className={`flex w-full items-center rounded-lg py-3 text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600 ${
+              collapsed ? "justify-center px-2" : "gap-3 px-3"
+            }`}
+          >
+            <LogOut size={18} />
+            {!collapsed && "Sign Out"}
+          </button>
+        </div>
       </aside>
     </>
   );

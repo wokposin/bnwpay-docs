@@ -35,10 +35,20 @@ export default function DocsPage() {
         {page.slug === "introduction" && <div className="mt-8">
           <h2 className="mb-3 text-lg font-bold text-ink">Base URLs</h2>
           <div className="overflow-hidden rounded-xl border border-line">
-            <div className="grid gap-2 border-b border-line p-4 sm:grid-cols-[110px_1fr]"><span className="text-xs font-semibold text-slate-500">Development</span><code className="break-all text-xs text-brand">https://YOUR-DEV-API-DOMAIN/api/v1</code></div>
-            <div className="grid gap-2 p-4 sm:grid-cols-[110px_1fr]"><span className="text-xs font-semibold text-slate-500">Production</span><code className="break-all text-xs text-brand">https://YOUR-PROD-API-DOMAIN/api/v1</code></div>
+            <div className="grid gap-2 border-b border-line p-4 sm:grid-cols-[110px_1fr]">
+              <span className="text-xs font-semibold text-slate-500">Development</span>
+              <code className="break-all text-xs text-brand">
+                http://localhost:3003/api/v1
+              </code>
+            </div>
+            <div className="grid gap-2 p-4 sm:grid-cols-[110px_1fr]">
+              <span className="text-xs font-semibold text-slate-500">Production</span>
+              <code className="break-all text-xs text-brand">
+                https://test-api.smart-business.wiventory.com/ap1/v1
+              </code>
+            </div>
           </div>
-          <p className="mt-2 text-xs text-slate-400">Replace these placeholders with the actual environment URLs before sharing.</p>
+          {/* <p className="mt-2 text-xs text-slate-400">Replace these placeholders with the actual environment URLs before sharing.</p> */}
         </div>}
 
         {page.endpoint && <EndpointReference endpoint={page.endpoint} />}

@@ -5,21 +5,17 @@ import { AuthPages } from "./auth/login";
 import { ResetPassword } from "./auth/reset-password";
 import { SendToken } from "./auth/send-token";
 import { VerifyToken } from "./auth/verify-token";
+import { Introduction } from "./introduction";
+import { PurchaseAirtime } from "./service/purchase-airtime";
+import { PurchaseData } from "./service/purchase-data";
+import { GetServiceVariations } from "./service/variation";
+import { ResetPin } from "./transaction-pin/reset-pin";
 import { VerifyPin } from "./transaction-pin/verify-pin";
 import { CreateWallet } from "./wallet/create-wallet";
 
 export const pages: DocPage[] = [
-  {
-    slug: "introduction",
-    title: "Introduction",
-    group: "GETTING STARTED",
-    description: "Understand the API conventions before making your first request.",
-    content: [
-      "All API requests should be made over HTTPS. Send JSON request bodies with the Content-Type header set to application/json.",
-      "The API uses conventional HTTP status codes. A 2xx response indicates success; 4xx responses indicate a request or authorization issue; 5xx responses indicate a server-side failure.",
-      "Replace the example base URL with the development or production URL supplied by the backend team."
-    ]
-  },
+  Introduction,
+
   ResetPassword,
   AuthPages,
   CreateAccount,
@@ -31,49 +27,12 @@ export const pages: DocPage[] = [
   CreateWallet,
 
   VerifyPin,
+  ResetPin,
 
-  {
-    slug: "banks",
-    title: "Banks",
-    group: "API REFERENCE",
-    description: "Retrieve supported banks and resolve beneficiary accounts.",
-    content: ["Use bank-list and account-resolution endpoints before presenting a transfer confirmation. Always display the resolved beneficiary name for user confirmation."]
-  },
-  {
-    slug: "transfers",
-    title: "Transfers",
-    group: "API REFERENCE",
-    description: "Initiate and track supported transfers.",
-    content: ["A transfer request should be protected against accidental duplicate submission in the UI. Show a clear pending state while the backend processes the request.", "Do not assume that a timeout means a transfer failed. Re-query transaction status before inviting the user to retry."]
-  },
-  {
-    slug: "transactions",
-    title: "Transactions",
-    group: "API REFERENCE",
-    description: "Display transaction history and individual transaction details.",
-    content: ["Use server-side pagination for transaction history. Render transaction status exactly as returned by the API and provide a detail view for each transaction."]
-  },
-  {
-    slug: "airtime",
-    title: "Airtime",
-    group: "API REFERENCE",
-    description: "Retrieve supported networks and purchase airtime.",
-    content: ["Validate the phone number, network and amount before submitting a purchase. Prevent repeated submissions while a request is processing."]
-  },
-  {
-    slug: "data",
-    title: "Data",
-    group: "API REFERENCE",
-    description: "Retrieve data plans and purchase data bundles.",
-    content: ["Load available plans from the backend rather than hard-coding provider plan identifiers. Revalidate the selected plan before purchase."]
-  },
-  {
-    slug: "bills",
-    title: "Bills",
-    group: "API REFERENCE",
-    description: "Integrate supported bill payment services.",
-    content: ["Bill-payment flows typically require customer validation before payment. Follow the backend's validation and fulfilment sequence."]
-  },
+  PurchaseAirtime,
+  PurchaseData,
+  GetServiceVariations,
+  
   {
     slug: "webhooks",
     title: "Webhooks",
@@ -107,13 +66,27 @@ export const navigation = [
       "verify-token", "reset-password",
     ]
   },
-  {label: "KYC", items: ["verify-identity"]},
-    {
-      label: "WALLET", 
-      items: [
-        "create-wallet", "verify-pin"
-      ]
-    },
+  { label: "KYC", items: ["verify-identity"] },
+  {
+    label: "WALLET",
+    items: [
+      "create-wallet",
+    ]
+  },
+  {
+    label: "TRANSACTION PIN",
+    items: [
+      "verify-pin", "reset-pin"
+    ]
+  },
+   {
+    label: "BILL PAYMENTS",
+    items: [
+      "purchase-airtime",
+       "purchase-data",
+       "service-variations",
+    ]
+  },
   // { 
   //   label: "API REFERENCE", 
   //   items: [
