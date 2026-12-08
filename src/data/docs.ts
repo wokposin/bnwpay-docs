@@ -11,6 +11,7 @@ import { PurchaseData } from "./service/purchase-data";
 import { GetServiceVariations } from "./service/variation";
 import { ResetPin } from "./transaction-pin/reset-pin";
 import { VerifyPin } from "./transaction-pin/verify-pin";
+import { VerifyBankAccount } from "./transfer/verify-bank";
 import { CreateWallet } from "./wallet/create-wallet";
 
 export const pages: DocPage[] = [
@@ -32,6 +33,8 @@ export const pages: DocPage[] = [
   PurchaseAirtime,
   PurchaseData,
   GetServiceVariations,
+
+  VerifyBankAccount,
   
   {
     slug: "webhooks",
@@ -87,6 +90,13 @@ export const navigation = [
        "service-variations",
     ]
   },
+   {
+    label: "TRANSFERS",
+    items: [
+      "verify-bank-account",
+    ]
+  },
+  
   // { 
   //   label: "API REFERENCE", 
   //   items: [

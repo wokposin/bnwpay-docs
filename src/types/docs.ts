@@ -1,4 +1,12 @@
+
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+export interface QueryParam {
+  name: string;
+  value: string;
+  required: boolean;
+  description: string;
+}
 
 export interface Endpoint {
   id: string;
@@ -8,10 +16,18 @@ export interface Endpoint {
   summary: string;
   description: string;
   auth: boolean;
-  headers?: { name: string; value: string; description: string }[];
+  headers?: {
+    name: string;
+    value: string;
+    description: string;
+  }[];
+  queryParams?: QueryParam[];
   body?: string;
   response: string;
-  errors?: { code: number; description: string }[];
+  errors?: {
+    code: number;
+    description: string;
+  }[];
   notes?: string[];
 }
 
