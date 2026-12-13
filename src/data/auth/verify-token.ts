@@ -37,7 +37,9 @@ export const VerifyToken: DocPage = {
   "token": "123456",
   "type": "numeric",
   "purpose": "reset-password",
-  "email": "john@example.com"
+  "metadata": {
+    "email": "john@example.com"
+  }
 }`,
 
     response: `{

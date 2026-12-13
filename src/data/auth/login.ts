@@ -20,7 +20,18 @@ export const AuthPages: DocPage = {
     headers: [{ name: "Content-Type", value: "application/json", description: "Indicates that the request body is JSON." }],
     body: `{
   "email": "user@example.com",
-  "password": "your-password"
+  "password": "your-password",
+  export interface LoginInput {
+  identifier: string;
+  password: string;
+
+  device: {
+    deviceId: string;
+    deviceName?: string;
+    deviceModel?: string;
+    platform: string;
+    osVersion?: string;
+  }
 }`,
     response: `{
   "success": true,
