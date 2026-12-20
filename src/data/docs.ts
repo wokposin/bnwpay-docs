@@ -8,10 +8,12 @@ import { VerifyToken } from "./auth/verify-token";
 import { Introduction } from "./introduction";
 import { PurchaseAirtime } from "./service/purchase-airtime";
 import { PurchaseData } from "./service/purchase-data";
+import { RequeryTransaction } from "./service/retry";
 import { GetServiceVariations } from "./service/variation";
 import { ResetPin } from "./transaction-pin/reset-pin";
 import { VerifyPin } from "./transaction-pin/verify-pin";
 import { VerifyBankAccount } from "./transfer/verify-bank";
+import { VerifyElectricityMeter } from "./verification/verify-meter";
 import { CreateWallet } from "./wallet/create-wallet";
 
 export const pages: DocPage[] = [
@@ -33,8 +35,11 @@ export const pages: DocPage[] = [
   PurchaseAirtime,
   PurchaseData,
   GetServiceVariations,
+  RequeryTransaction,
 
   VerifyBankAccount,
+
+  VerifyElectricityMeter,
   
   {
     slug: "webhooks",
@@ -88,12 +93,19 @@ export const navigation = [
       "purchase-airtime",
        "purchase-data",
        "service-variations",
+       "requery-transaction",
     ]
   },
    {
     label: "TRANSFERS",
     items: [
       "verify-bank-account",
+    ]
+  },
+   {
+    label: "VERIFICATION",
+    items: [
+      "verify-electricity-meter",
     ]
   },
   
