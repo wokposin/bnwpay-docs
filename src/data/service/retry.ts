@@ -41,26 +41,36 @@ export const RequeryTransaction: DocPage = {
     body: `{
   "transactionId": "your-transaction-id"
 }`,
-
     response: `{
   "message": "Transaction requery successfully.",
   "success": true,
   "data": {
-    "response_description": "TRANSACTION SUCCESSFUL",
-    "content": {
-      "transactions": {
-        "status": "delivered",
-        "product_name": "MTN Airtime",
-        "unique_element": "08012345678",
-        "unit_price": "500",
-        "transactionId": "1234567890",
-        "total_amount": 500,
-        "transaction_date": "2026-12-21T00:00:00"
+    "id": "transaction-uuid",
+    "reference": "BNWPAY-REF-123456",
+    "userId": "user-uuid",
+    "walletId": "wallet-uuid",
+    "currency": "NGN",
+    "type": "DEBIT",
+    "category": "AIRTIME",
+    "status": "SUCCESSFUL",
+    "channel": "WALLET",
+    "amount": "500.00",
+    "fee": "0.00",
+    "description": "MTN Airtime Purchase",
+    "narration": "Airtime purchase for 08012345678",
+    "provider": "VTPASS",
+    "providerReference": "1234567890",
+    "metadata": {
+      "key": "value",
+      "additionalData": {
+        "anyField": "anyValue"
       }
-    }
+    },
+    "createdAt": "2026-12-21T10:00:00.000Z",
+    "updatedAt": "2026-12-22T10:00:00.000Z",
+    "completedAt": "2026-12-22T10:00:00.000Z"
   }
 }`,
-
     errors: [
       {
         code: 400,
@@ -94,6 +104,7 @@ export const RequeryTransaction: DocPage = {
       "The response structure and available fields may vary depending on the bill payment category and provider response.",
       "A transaction that is still being processed by VTPass may not yet have a confirmed final outcome.",
       "Transactions with unresolved outcomes may require further reconciliation.",
+      "metadata contains the provider response and other transaction-related information stored as JSON. Its structure, keys, and values may vary depending on the transaction category and provider.",
       "Do not initiate another payment simply because an earlier transaction remains in PROCESSING. Requery the original transaction instead.",
     ],
   },
