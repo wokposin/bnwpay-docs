@@ -8,6 +8,7 @@ import { VerifyToken } from "./auth/verify-token";
 import { Introduction } from "./introduction";
 import { PurchaseAirtime } from "./service/purchase-airtime";
 import { PurchaseData } from "./service/purchase-data";
+import { PurchaseElectricity } from "./service/purchase-electricity";
 import { RequeryTransaction } from "./service/retry";
 import { GetServiceVariations } from "./service/variation";
 import { ResetPin } from "./transaction-pin/reset-pin";
@@ -40,6 +41,7 @@ export const pages: DocPage[] = [
   VerifyBankAccount,
 
   VerifyElectricityMeter,
+  PurchaseElectricity,
   
   {
     slug: "webhooks",
@@ -94,6 +96,7 @@ export const navigation = [
        "purchase-data",
        "service-variations",
        "requery-transaction",
+       "purchase-electricity",
     ]
   },
    {
